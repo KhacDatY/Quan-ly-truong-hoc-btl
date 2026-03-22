@@ -5,14 +5,18 @@ import Layout from './components/Layout';
 import Login from './pages/Login';
 
 function App() {
-  const [role, setRole] = useState(null); // Trạng thái lưu quyền (admin, teacher, student)
+  const [role, setRole] = useState(() => localStorage.getItem('role') || null);
 
   const handleLogin = (selectedRole) => {
+    // Lưu vào state và LocalStorage
     setRole(selectedRole);
   };
 
   const handleLogout = () => {
+    // Xóa state và dọn dẹp LocalStorage
     setRole(null);
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
   };
 
   return (
@@ -29,8 +33,8 @@ function App() {
             {/* Tạo trang Dashboard chung làm ví dụ */}
             <Route path="dashboard" element={
               <div className="bg-white p-6 rounded shadow">
-                
-                
+                <h1 className="text-2xl font-bold">Đây là Dashboard của {role.toUpperCase()}</h1>
+                <p className="mt-2 text-gray-600">Hãy thử di chuột vào các menu bên trái.</p>
               </div>
             } />
 
